@@ -1,0 +1,5 @@
+{
+  "id": "synthetic-ordering",
+  "text": "A main thread logs ready before creating a worker. The worker performs step_x followed by step_y. After creating the worker, the main thread performs an independent step_z and then joins the worker. Describe which ordering constraints are guaranteed. Assume each logging operation is atomic.",
+  "initial_query": "A main thread logs ready before creating a worker. The worker performs step_x followed by step_y. After creating the worker, the main thread performs an independent step_z and then joins the worker. Describe which ordering constraints are guaranteed. Assume each logging operation is atomic."
+}

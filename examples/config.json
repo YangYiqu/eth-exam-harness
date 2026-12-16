@@ -1,0 +1,24 @@
+{
+  "provider": {
+    "base_url": "https://api.swissai.svc.cscs.ch/v1",
+    "model": "REPLACE_WITH_EXACT_MODEL_ID",
+    "api_key_env": "SWISSAI_API_KEY",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "timeout_seconds": 120
+  },
+  "agent": {
+    "protocol": "json",
+    "max_turns": 12,
+    "max_tool_calls": 8,
+    "batch_timeout_seconds": 300,
+    "context_budget": 32000,
+    "image_token_estimate": 4096,
+    "max_images": 8
+  },
+  "executor": {
+    "image": "exam-code-runtime:0.1",
+    "timeout_seconds": 15,
+    "max_output_bytes": 16000
+  }
+}

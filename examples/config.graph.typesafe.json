@@ -1,0 +1,52 @@
+{
+  "provider": {
+    "base_url": "https://api.swissai.svc.cscs.ch/v1",
+    "model": "REPLACE_WITH_EXACT_MODEL_ID",
+    "api_key_env": "SWISSAI_API_KEY",
+    "temperature": 0,
+    "max_tokens": "auto",
+    "context_window": 131072,
+    "node_timeout_seconds": 900,
+    "first_data_timeout_seconds": 600,
+    "stream_idle_timeout_seconds": 120,
+    "response_mode": "prompt_json",
+    "prompt_schema_style": "field_guide",
+    "code_response_mode": "fenced_source"
+  },
+  "evidence_filter": {
+    "backend": "typesafe",
+    "model": "jev-1.14.0",
+    "api_key_env": "TYPESAFE_API_KEY",
+    "timeout_seconds": 10,
+    "keep_probability": 0.7,
+    "drop_probability": 0.9,
+    "fallback_to_solver": true
+  },
+  "web": {
+    "enabled": true,
+    "provider": "tavily",
+    "api_key_env": "TAVILY_API_KEY",
+    "search_policy": "always",
+    "max_calls": 6,
+    "max_results": 5,
+    "content_processing": "compact",
+    "timeout_seconds": 30,
+    "max_output_chars": 12000,
+    "include_domains": []
+  },
+  "executor": {
+    "image": "exam-code-runtime:0.1",
+    "timeout_seconds": 15,
+    "max_output_bytes": 16000
+  },
+  "budgets": {
+    "web": 6,
+    "code": 8,
+    "filter_candidates": 6,
+    "filter_candidate_chars": 6000,
+    "filter_max_calls": 4,
+    "filter_seconds": 240,
+    "filter_node_seconds": 120,
+    "filter_fallback_max_calls": 4
+  }
+}
